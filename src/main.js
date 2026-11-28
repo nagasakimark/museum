@@ -21,7 +21,7 @@ import { startMusic, toggleMusic, musicOn } from "./music.js";
 import * as MM from "./mymuseum.js";
 import { buildFrame, floorMaterial } from "./decor.js";
 import { LANG, enFor, enIntro, enReady } from "./lang.js";
-import { initTouch, stick } from "./touch.js";
+import { initTouch, stick, lookStick } from "./touch.js";
 await enReady;   // English mode: have the translations before any wall text is drawn
 
 // ================= content =================
@@ -1321,7 +1321,6 @@ const lastPos = new THREE.Vector3();
 // phones: thumb stick + look pad + an action button that does what tapping the middle of the screen would
 const centreTap = () => ({ clientX: innerWidth / 2, clientY: innerHeight / 2 });
 const touchHud = initTouch({
-  look: (dx, dy) => { player.yaw -= dx * .006; player.pitch = Math.max(-.9, Math.min(.7, player.pitch - dy * .005)); player.target = null; },
   act: () => { if (panelEx) closePanel(); else click(centreTap()); },
   label: () => {
     if (panelEx) return "✖ とじる";
@@ -1337,6 +1336,7 @@ function frame() {
   if ((touchT += dt) > .2) { touchT = 0; touchHud(); }
   if (!panelEx && !MM.isOpen() && !notebookOpen()) {
     const k = n => keys.has(n) || btnHeld.has(n);
+    if (lookStick.x || lookStick.y) { player.target = null; player.yaw -= lookStick.x * Math.abs(lookStick.x) * dt * 2.8; player.pitch = Math.max(-.9, Math.min(.7, player.pitch + lookStick.y * Math.abs(lookStick.y) * dt * 1.6)); }
     player.yaw += ((k("arrowleft") || k("q") ? 1 : 0) - (k("arrowright") || k("e") ? 1 : 0)) * dt * 1.9;
     const f = (k("arrowup") || k("w") ? 1 : 0) - (k("arrowdown") || k("s") ? 1 : 0) + stick.y, s = (k("d") ? 1 : 0) - (k("a") ? 1 : 0) + stick.x;
     const sp = 4.4 * dt, sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);

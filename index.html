@@ -38,15 +38,14 @@
   body.mobile #pad, body.mobile #mapwrap { display: none !important; }
   .tz { position: fixed; bottom: 0; height: 55vh; z-index: 4; touch-action: none; }
   .tz-l { left: 0; width: 45vw; } .tz-r { right: 0; width: 55vw; }
-  .tstick { position: fixed; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; z-index: 5; pointer-events: none;
-    background: rgba(255,253,248,.25); border: 2px solid rgba(255,255,255,.6); opacity: 0; transition: opacity .15s; }
+  .tstick { position: fixed; left: 130px; top: calc(100% - 120px); width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; z-index: 5; pointer-events: none;
+    background: rgba(255,253,248,.2); border: 2px solid rgba(255,255,255,.6); opacity: .55; }
+  .tstick.rest-r { left: calc(100% - 150px); }
   .tstick.on { opacity: 1; }
   .tstick i { position: absolute; left: 30px; top: 30px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,253,248,.85); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-  .tact { position: fixed; right: 150px; bottom: 150px; z-index: 6; min-width: 76px; height: 64px; padding: 0 14px; border: 0; border-radius: 32px;
+  .tact { position: fixed; right: 215px; bottom: 165px; z-index: 6; min-width: 76px; height: 64px; padding: 0 14px; border: 0; border-radius: 32px;
     background: #e8731c; color: #fff; font: bold 18px 'Noto Sans JP', sans-serif; box-shadow: 0 3px 8px rgba(0,0,0,.3); touch-action: none; }
-  .tlook { position: fixed; right: 60px; bottom: 50px; width: 100px; height: 100px; border-radius: 50%; z-index: 5; pointer-events: none;
-    border: 2px dashed rgba(255,255,255,.7); background: rgba(255,253,248,.15); display: grid; place-items: center; font-size: 30px; }
-  .tact.dim { background: rgba(255,253,248,.55); color: #6b4d2c; }
+  .tact[hidden] { display: none; }
   #pad { position: fixed; right: 14px; bottom: 14px; z-index: 5; display: grid; grid-template-columns: repeat(3, 48px); gap: 6px; }
   #pad button { width: 48px; height: 48px; border: 0; border-radius: 12px; background: rgba(255,253,248,.88);
     box-shadow: 0 2px 6px rgba(0,0,0,.2); font-size: 22px; cursor: pointer; touch-action: none; user-select: none; }
